@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotionAI — Text Emotion Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="brand-icon">✦</span>
+                <span>
+                    <strong>Emotion<span>AI</span></strong>
+                    <small>Deep Learning Emotion Analyzer</small>
+                </span>
+            </a>
+
+            <div class="status-pill">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking model...</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="eyebrow">
+                <span></span> POWERED BY BiGRU + NLP
+            </div>
+            <h1>Understand the emotion<br><em>behind your words.</em></h1>
+            <p>Write a sentence and let the neural network analyze its emotional tone.</p>
+        </section>
+
+        <section class="workspace">
+            <div class="input-card glass-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="section-number">01</span>
+                        <h2>Your message</h2>
+                    </div>
+                    <span class="live-badge">● LIVE ANALYSIS</span>
+                </div>
+
+                <textarea id="textInput"
+                    maxlength="2000"
+                    placeholder="Type something like: I finally achieved the goal I had been working toward for months..."
+                    aria-label="Text to analyze"></textarea>
+
+                <div class="textarea-footer">
+                    <span id="charCount">0 / 2000</span>
+                    <button class="clear-btn" id="clearBtn" type="button">Clear</button>
+                </div>
+
+                <div class="examples">
+                    <span>Try an example</span>
+                    <button type="button" class="example-chip">The day turned out completely different from what I expected.</button>
+                    <button type="button" class="example-chip">I received the message I had been waiting for all week.</button>
+                    <button type="button" class="example-chip">Something unexpected happened while I was walking home.</button>
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn" type="button">
+                    <span class="btn-icon">✦</span>
+                    <span class="btn-label">Analyze Emotion</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <p class="shortcut">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyze</p>
+            </div>
+
+            <div class="result-card glass-card" id="resultCard">
+                <div class="card-heading">
+                    <div>
+                        <span class="section-number">02</span>
+                        <h2>Prediction</h2>
+                    </div>
+                    <button class="copy-btn" id="copyBtn" type="button" title="Copy result">⧉ Copy</button>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="orb">
+                        <span>✦</span>
+                    </div>
+                    <h3>Your result will appear here</h3>
+                    <p>Enter a message on the left and start the analysis.</p>
+                </div>
+
+                <div class="prediction-content hidden" id="predictionContent">
+                    <div class="prediction-main">
+                        <div class="emotion-emoji" id="emotionEmoji">😁</div>
+                        <div>
+                            <span class="result-label">DETECTED EMOTION</span>
+                            <h3 id="predictedEmotion">Joy</h3>
+                            <p id="resultSentence">The model's strongest prediction.</p>
+                        </div>
+                    </div>
+
+                    <div class="confidence-box">
+                        <div class="confidence-ring" id="confidenceRing">
+                            <div class="ring-inner">
+                                <strong id="confidenceValue">0%</strong>
+                                <span>confidence</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="probability-section">
+                        <div class="probability-title">
+                            <h3>Emotion probabilities</h3>
+                            <span>MODEL OUTPUT</span>
+                        </div>
+                        <div id="probabilityBars"></div>
+                    </div>
+
+                    <div class="analyzed-text">
+                        <span>ANALYZED TEXT</span>
+                        <p id="analyzedText"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>EmotionAI</span>
+            <span>•</span>
+            <span>BiGRU Neural Network</span>
+            <span>•</span>
+            <span>6-class emotion classification</span>
+            <a href="/docs" target="_blank">API Docs ↗</a>
+        </footer>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
